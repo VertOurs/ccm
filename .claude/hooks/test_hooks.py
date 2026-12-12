@@ -148,6 +148,11 @@ def test_state_repo_main_allowed(repo: Path, other: Path, url: str) -> None:
     assert bash(repo, f"git -C {other} commit -m x") is None
     assert bash(repo, f"git -C {other} push origin main") is None
     assert bash(repo, f"cd {other} && git commit -m x && git push origin main") is None
+    assert bash(repo, f"git -C {other} push") is None
+    sh(repo, "git", "switch", "-q", "main")
+    guard.current_branch.cache_clear()
+    assert bash(repo, f"git -C {other} push") is None  # even while this project is on main
+    assert bash(repo, "git push") is not None
     assert bash(repo, f"git -C {other} push --force origin main") is not None
     assert bash(repo, f"cd {other} && cd {repo} && git push origin main") is not None
 

@@ -78,7 +78,7 @@ At the end of every big session, and when Raf says "synchro":
 For details, point to this repository's `docs/internal/STATE.md` if it exists,
 without copying it.
 
-Scope: the rule "never commit on `main`, push to `main`" covers this repository only; this sync is the one allowed commit on another repository's `main`, and `.claude/hooks/guard.py` allows it (only for a clone whose remote is VertOurs/etats-projets). If a safeguard still refuses it, that is a limit, not an obstacle: do not look for another way, use step 2.
+Scope: the rule "never commit on `main`, push to `main`" covers this repository only; this sync is the one allowed commit on another repository's `main`, and `.claude/hooks/guard.py` allows it (only for a clone whose remote is VertOurs/etats-projets). Push it with `git -C <clone of etats-projets> push`: the deny rules of `.claude/settings.json` on `git push origin main` are written for this repository. If a safeguard still refuses it, that is a limit, not an obstacle: do not look for another way, use step 2.
 
 ## Traps to report as soon as you see them
 
